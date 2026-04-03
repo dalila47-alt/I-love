@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ramo para mi amor ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #ff7aa2, #5a0025);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+
+    .ramo {
+      position: relative;
+      width: 200px;
+      height: 300px;
+    }
+
+    .rosa {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0;
+      transform: scale(0);
+      animation: aparecer 0.8s forwards;
+    }
+
+    @keyframes aparecer {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .mensaje {
+      position: absolute;
+      bottom: 40px;
+      width: 100%;
+      text-align: center;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: mostrar 3s ease forwards;
+      animation-delay: 5s;
+    }
+
+    @keyframes mostrar {
+      to { opacity: 1; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="ramo" id="ramo"></div>
+
+  <div class="mensaje">
+    Para ti, mi amor... 🌹❤️
+  </div>
+
+  <script>
+    const ramo = document.getElementById("ramo");
+    const total = 20;
+
+    const posiciones = [
+      [80,250],[60,230],[100,230],[40,210],[80,210],[120,210],[20,190],[60,190],[100,190],[140,190],
+      [40,170],[80,170],[120,170],[60,150],[100,150],[80,130],[60,110],[100,110],[80,90],[80,70]
+    ];
+
+    for (let i = 0; i < total; i++) {
+      const rosa = document.createElement("div");
+      rosa.classList.add("rosa");
+      rosa.innerHTML = "🌹";
+
+      rosa.style.left = posiciones[i][0] + "px";
+      rosa.style.top = posiciones[i][1] + "px";
+      rosa.style.animationDelay = (i * 0.3) + "s";
+
+      ramo.appendChild(rosa);
+    }
+  </script>
+
+</body>
+</html>
